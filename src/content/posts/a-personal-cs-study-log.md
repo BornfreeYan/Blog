@@ -39,13 +39,13 @@ draft: false
 - [x] [Leetcode链表](https://bornfreeyan.github.io/Blog/article/2-linklist.md/)，261123-261124
 - [x] [Leetcode哈希表](https://bornfreeyan.github.io/Blog/article/3-hash.md/)，261125
 - [x] [Leetcode字符串](https://bornfreeyan.github.io/Blog/article/4-string.md/)，261126
-- [ ] [Leetcode双指针](https://bornfreeyan.github.io/Blog/article/5-two-pointers.md/)，261130
-- [ ] [Leetcode栈与队列](https://bornfreeyan.github.io/Blog/article/6-stack-and-queue.md/)，261131
+- [x] [Leetcode双指针](https://bornfreeyan.github.io/Blog/article/5-two-pointers.md/)，261131
+- [ ] [Leetcode栈与队列](https://bornfreeyan.github.io/Blog/article/6-stack-and-queue.md/)，261202
 
 ## Interview & Knowledge
 
-- [ ] [计算机网络](https://bornfreeyan.github.io/Blog/article/0-computer-network/)，⚠️计划261130开始速成
-- [ ] [数据结构与算法](https://bornfreeyan.github.io/Blog/article/0-data-structure-and-algorithm/)，⚠️计划261130开始速成
+- [ ] [计算机网络](https://bornfreeyan.github.io/Blog/article/0-computer-network/)，准备中
+- [ ] [数据结构与算法](https://bornfreeyan.github.io/Blog/article/0-data-structure-and-algorithm/)，准备中
 - [ ] [操作系统](https://bornfreeyan.github.io/Blog/article/0-operation-system/)，未开始
 - [ ] [计算机组成原理](https://bornfreeyan.github.io/Blog/article/0-computer-architecture/)，未开始 
 
