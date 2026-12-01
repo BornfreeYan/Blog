@@ -5,6 +5,7 @@ tags:
   - Leetcode
 categories:
   - CS
+cover: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcST82px0SRvJphxYg4_wamZ2vQBMtwiUXdJLujcEQK1vw&s=10
 draft: false
 ---
 
