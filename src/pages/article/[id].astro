@@ -484,9 +484,34 @@ const meta = [
     update();
   }
 
-  // ---- code blocks: language label + copy button ----
-  // Each <pre> is wrapped in a positioned div so the controls stay pinned
+  // ---- code blocks: the language label is the copy control ----
+  // Each <pre> is wrapped in a positioned div so the control stays pinned
   // while the code itself scrolls horizontally.
+  const LANG_LABELS = {
+    plaintext: 'text',
+    text: 'text',
+    c: 'c',
+    cpp: 'c++',
+    python: 'python',
+    py: 'python',
+    js: 'js',
+    javascript: 'js',
+    ts: 'ts',
+    tsx: 'tsx',
+    jsx: 'jsx',
+    html: 'html',
+    css: 'css',
+    json: 'json',
+    bash: 'bash',
+    sh: 'bash',
+    shell: 'bash',
+    powershell: 'powershell',
+    mermaid: 'mermaid',
+    sql: 'sql',
+    yaml: 'yaml',
+    md: 'md',
+  };
+
   for (const pre of document.querySelectorAll('.prose pre')) {
     const code = pre.querySelector('code');
     if (!code) continue;
@@ -497,41 +522,54 @@ const meta = [
     wrap.appendChild(pre);
 
     // Shiki 7 puts the language on the <pre data-language>; older versions
-    // used a `language-*` class on <code>. Support both.
-    const langName =
+    // used a `language-*` class on <code>. Support both, and fall back to
+    // "text" so every block still carries a labelled copy control.
+    const rawLang =
       pre.dataset.language ||
       Array.from(code.classList)
         .find((c) => c.startsWith('language-'))
-        ?.slice('language-'.length);
-
-    if (langName && langName !== 'plaintext') {
-      const lang = document.createElement('span');
-      lang.className = 'code-lang';
-      lang.textContent = langName;
-      wrap.appendChild(lang);
-    }
+        ?.slice('language-'.length) ||
+      '';
+    const label = LANG_LABELS[rawLang.toLowerCase()] || rawLang.toLowerCase() || 'text';
 
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'code-copy';
-    btn.textContent = 'copy';
-    btn.setAttribute('aria-label', 'Copy code');
+    btn.className = 'code-lang';
+    btn.title = `Copy ${label} code`;
+
+    const name = document.createElement('span');
+    name.className = 'code-lang__name';
+    name.textContent = label;
+
+    const done = document.createElement('span');
+    done.className = 'code-lang__done';
+    done.setAttribute('aria-hidden', 'true');
+    done.textContent = '✓';
+
+    btn.append(name, done);
+    btn.setAttribute('aria-label', `Copy ${label} code`);
+
+    let resetTimer;
+
     btn.addEventListener('click', async () => {
+      clearTimeout(resetTimer);
+
       try {
         await navigator.clipboard.writeText(code.innerText);
-        btn.textContent = 'copied';
-        btn.dataset.copied = 'true';
-        setTimeout(() => {
-          btn.textContent = 'copy';
-          btn.dataset.copied = 'false';
-        }, 1600);
+        btn.dataset.state = 'copied';
+        btn.setAttribute('aria-label', 'Copied');
       } catch {
-        btn.textContent = 'failed';
-        setTimeout(() => {
-          btn.textContent = 'copy';
-        }, 1600);
+        btn.dataset.state = 'failed';
+        name.textContent = 'failed';
       }
+
+      resetTimer = setTimeout(() => {
+        delete btn.dataset.state;
+        name.textContent = label;
+        btn.setAttribute('aria-label', `Copy ${label} code`);
+      }, 1600);
     });
+
     wrap.appendChild(btn);
   }
 

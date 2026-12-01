@@ -121,8 +121,8 @@
 /* ---- code blocks ---- */
 /* Shiki writes an inline background on <pre>; override it so blocks sit on
    the same surface family as the rest of the page instead of a foreign slab.
-   The copy button is absolutely positioned, so it would scroll away with the
-   code on overflow — the wrapper keeps it pinned. */
+   The language label is absolutely positioned, so it would scroll away with
+   the code on overflow — the wrapper keeps it pinned. */
 .code-block {
   position: relative;
 }
@@ -149,67 +149,60 @@
   font-size: inherit;
 }
 
-/* language label, injected by the copy-button script */
+/* The top-right corner names the language and is also the copy control:
+   one element with two jobs, so the language stays readable at rest instead
+   of hiding behind a "copy" button that only appeared on hover. Its own
+   background is the block's, so scrolled code never runs under the text. */
 .code-lang {
   position: absolute;
-  top: var(--sp-2);
-  right: var(--sp-2);
+  top: var(--sp-1);
+  right: var(--sp-1);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 6px;
+  font-family: var(--font-stack);
   font-size: 11px;
-  line-height: 1;
-  letter-spacing: 0.5px;
-  color: var(--text-faint);
+  line-height: 1.2;
+  letter-spacing: var(--tracking);
   text-transform: uppercase;
-  pointer-events: none;
-  transition: opacity var(--transition);
-}
-
-.code-copy {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  font-size: 11px;
-  line-height: 1;
-  letter-spacing: 0.5px;
-  padding: 5px 8px;
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  background-color: var(--bg-control);
-  color: var(--text-muted);
-  opacity: 0;
-  transition: opacity var(--transition), color var(--transition),
-    border-color var(--transition);
+  color: var(--text-dim);
+  background-color: var(--bg-elev);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
   z-index: 2;
+  transition: color var(--transition), border-color var(--transition);
 }
 
-/* touch devices have no hover state to reveal the button */
-@media (hover: none) {
-  .code-copy {
-    opacity: 1;
-  }
-  .code-lang {
-    display: none;
-  }
+/* hovering the block already advertises the control; hovering the control
+   itself says it is clickable */
+.code-block:hover .code-lang {
+  color: var(--text-muted);
+  border-color: var(--border-soft);
 }
 
-.code-block:hover .code-copy,
-.code-copy:focus-visible {
-  opacity: 1;
-}
-
-.code-copy:hover {
-  color: var(--text-hi);
-  border-color: var(--text-faint);
-}
-
-.code-copy[data-copied='true'] {
+.code-lang:hover {
   color: var(--accent-soft);
   border-color: var(--accent-deep);
-  opacity: 1;
 }
 
-/* keep the language label out of the copy button's way */
-.code-block:hover .code-lang {
-  opacity: 0;
+/* the tick only exists while the copy is fresh */
+.code-lang__done {
+  display: none;
+  color: var(--accent);
+}
+
+.code-lang[data-state='copied'] {
+  color: var(--accent-soft);
+  border-color: var(--accent-deep);
+}
+
+.code-lang[data-state='copied'] .code-lang__done {
+  display: inline;
+}
+
+.code-lang[data-state='failed'] {
+  color: var(--text-muted);
 }
 
 /* ---- blockquote ---- */
