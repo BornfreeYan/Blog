@@ -10,12 +10,14 @@ draft: false
 
 看完删掉。以下内容与 `~/.agents/skills/note-diagrams/` 里的文件同一份。
 
-> **格式铁律**：widget 内部**不能有空行**。Markdown 的 HTML 块到空行就结束，
-> 空行之后凡是 4 空格缩进的行都会变成"缩进代码块"，JS 会被拆碎 → 博客里点了没反应。
+> **两条格式铁律**
+> 1. widget **内部**不能有空行——空行会把 HTML 块切开，之后 4 空格缩进的 JS 会变成代码块。
+> 2. widget **结束之后必须空一行**再写正文或下一个标记——否则下一行的 `##` 会被当成 HTML 文本吞掉。
 
 ## 一、树 / 思维导图
 
 层级关系用它。点节点折叠；「全部收起」会变成「全部展开」；点「⤢ 放大」后按钮变成「⤡ 缩小」，Esc 退出。
+
 <!-- embed h=360 -->
 <div class="nd-widget nd-tree">
   <style>
@@ -23,8 +25,6 @@ draft: false
     .nd-widget .nd-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
     .nd-widget .nd-btn { font: inherit; font-size: 12px; padding: 4px 10px; cursor: pointer; color: #d6d6d6; background: #222; border: 1px solid #3a3a3a; border-radius: 4px; }
     .nd-widget .nd-btn:hover { border-color: #e8b34b; color: #f0c878; }
-    .nd-widget .nd-close { display: none; }
-    .nd-widget.is-expanded .nd-close { display: inline-block; }
     .nd-widget .nd-row { display: flex; align-items: baseline; gap: 8px; padding: 3px 6px; border-radius: 4px; cursor: pointer; }
     .nd-widget .nd-row:hover { background: rgba(255, 255, 255, .05); }
     .nd-widget .nd-dot { flex: 0 0 auto; width: 6px; height: 6px; border-radius: 50%; background: #6a6a6a; transform: translateY(-2px); }
@@ -42,7 +42,6 @@ draft: false
   </style>
   <div class="nd-bar">
     <button class="nd-btn" data-act="expand" type="button">⤢ 放大</button>
-    <button class="nd-btn nd-close" data-act="close" type="button">关闭 · Esc</button>
     <button class="nd-btn" data-act="fold" type="button">全部收起</button>
   </div>
   <div class="nd-canvas"></div>
@@ -131,7 +130,6 @@ draft: false
       return el;
     }
     expandBtn.addEventListener('click', toggleExpand);
-    root.querySelector('[data-act="close"]').addEventListener('click', closeSelf);
     foldBtn.addEventListener('click', function () {
       var foldAll = canvas.getAttribute('data-folded') !== '1';
       canvas.setAttribute('data-folded', foldAll ? '1' : '0');
@@ -154,9 +152,11 @@ draft: false
   })();
   </script>
 </div>
+
 ## 二、流程 / 决策
 
 按依赖自动分层，虚线是判断节点。容器变窄时节点会跟着缩窄，不会横向溢出。
+
 <!-- embed h=400 -->
 <div class="nd-widget nd-flow">
   <style>
@@ -164,8 +164,6 @@ draft: false
     .nd-widget .nd-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
     .nd-widget .nd-btn { font: inherit; font-size: 12px; padding: 4px 10px; cursor: pointer; color: #d6d6d6; background: #222; border: 1px solid #3a3a3a; border-radius: 4px; }
     .nd-widget .nd-btn:hover { border-color: #e8b34b; color: #f0c878; }
-    .nd-widget .nd-close { display: none; }
-    .nd-widget.is-expanded .nd-close { display: inline-block; }
     .nd-widget .nd-stage { position: relative; width: 100%; }
     .nd-widget .nd-edges { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     .nd-widget .nd-edges path { fill: none; stroke: #4a4a4a; stroke-width: 1.2; }
@@ -184,7 +182,6 @@ draft: false
   </style>
   <div class="nd-bar">
     <button class="nd-btn" data-act="expand" type="button">⤢ 放大</button>
-    <button class="nd-btn nd-close" data-act="close" type="button">关闭 · Esc</button>
   </div>
   <div class="nd-stage">
     <svg class="nd-edges" xmlns="http://www.w3.org/2000/svg"></svg>
@@ -319,7 +316,6 @@ draft: false
     computeLayers();
     layout();
     expandBtn.addEventListener('click', toggleExpand);
-    root.querySelector('[data-act="close"]').addEventListener('click', closeSelf);
     window.addEventListener('message', function (event) {
       var data = event.data;
       if (!data || data.source !== 'dsh-embed' || data.type !== 'expanded') return;
@@ -337,9 +333,11 @@ draft: false
   })();
   </script>
 </div>
+
 ## 三、时序
 
 参与者竖线 + 横向消息箭头，自带消息绕回的那条弧线。
+
 <!-- embed h=380 -->
 <div class="nd-widget nd-seq">
   <style>
@@ -347,8 +345,6 @@ draft: false
     .nd-widget .nd-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
     .nd-widget .nd-btn { font: inherit; font-size: 12px; padding: 4px 10px; cursor: pointer; color: #d6d6d6; background: #222; border: 1px solid #3a3a3a; border-radius: 4px; }
     .nd-widget .nd-btn:hover { border-color: #e8b34b; color: #f0c878; }
-    .nd-widget .nd-close { display: none; }
-    .nd-widget.is-expanded .nd-close { display: inline-block; }
     .nd-widget .nd-stage { position: relative; width: 100%; }
     .nd-widget .nd-parts { display: flex; gap: 6px; }
     .nd-widget .nd-part { flex: 1 1 0; min-width: 0; padding: 4px 6px; text-align: center; border: 1px solid #3a3a3a; border-radius: 4px; background: #191919; color: #e6e6e6; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -366,7 +362,6 @@ draft: false
   </style>
   <div class="nd-bar">
     <button class="nd-btn" data-act="expand" type="button">⤢ 放大</button>
-    <button class="nd-btn nd-close" data-act="close" type="button">关闭 · Esc</button>
   </div>
   <div class="nd-stage">
     <div class="nd-parts"></div>
@@ -474,7 +469,6 @@ draft: false
       plot.appendChild(svg);
     }
     expandBtn.addEventListener('click', toggleExpand);
-    root.querySelector('[data-act="close"]').addEventListener('click', closeSelf);
     window.addEventListener('message', function (event) {
       var data = event.data;
       if (!data || data.source !== 'dsh-embed' || data.type !== 'expanded') return;
@@ -493,9 +487,11 @@ draft: false
   })();
   </script>
 </div>
+
 ## 四、对比 / 进度
 
 条宽自适应容器，进场有过渡动画，「重播」可再看一次。
+
 <!-- embed h=300 -->
 <div class="nd-widget nd-compare">
   <style>
@@ -503,8 +499,6 @@ draft: false
     .nd-widget .nd-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .nd-widget .nd-btn { font: inherit; font-size: 12px; padding: 4px 10px; cursor: pointer; color: #d6d6d6; background: #222; border: 1px solid #3a3a3a; border-radius: 4px; }
     .nd-widget .nd-btn:hover { border-color: #e8b34b; color: #f0c878; }
-    .nd-widget .nd-close { display: none; }
-    .nd-widget.is-expanded .nd-close { display: inline-block; }
     .nd-widget .nd-row { display: grid; grid-template-columns: minmax(64px, 30%) 1fr auto; align-items: center; gap: 10px; padding: 4px 0; }
     .nd-widget .nd-row .nd-key { color: #b8b8b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .nd-widget .nd-track { position: relative; height: 8px; border-radius: 4px; background: #232323; overflow: hidden; }
@@ -518,7 +512,6 @@ draft: false
   </style>
   <div class="nd-bar">
     <button class="nd-btn" data-act="expand" type="button">⤢ 放大</button>
-    <button class="nd-btn nd-close" data-act="close" type="button">关闭 · Esc</button>
     <button class="nd-btn" data-act="replay" type="button">重播</button>
   </div>
   <div class="nd-canvas"></div>
@@ -595,7 +588,6 @@ draft: false
       canvas.appendChild(el);
     });
     expandBtn.addEventListener('click', toggleExpand);
-    root.querySelector('[data-act="close"]').addEventListener('click', closeSelf);
     replayBtn.addEventListener('click', function () { paint(true); });
     window.addEventListener('message', function (event) {
       var data = event.data;
@@ -608,9 +600,11 @@ draft: false
   })();
   </script>
 </div>
+
 ## 五、彩蛋：知识的星空
 
 纯 canvas，零外部依赖。可拖动旋转（带惯性），可停住自转；放大后球会重新铺满屏幕。
+
 <!-- embed h=430 -->
 <div class="nd-widget nd-showcase">
   <style>
@@ -618,8 +612,6 @@ draft: false
     .nd-widget .nd-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
     .nd-widget .nd-btn { font: inherit; font-size: 12px; padding: 4px 10px; cursor: pointer; color: #d6d6d6; background: #222; border: 1px solid #3a3a3a; border-radius: 4px; }
     .nd-widget .nd-btn:hover { border-color: #e8b34b; color: #f0c878; }
-    .nd-widget .nd-close { display: none; }
-    .nd-widget.is-expanded .nd-close { display: inline-block; }
     .nd-widget .nd-stage { position: relative; width: 100%; height: 360px; border-radius: 8px; overflow: hidden; background: radial-gradient(circle at 50% 45%, #171512 0%, #0e0e0e 62%, #0a0a0a 100%); border: 1px solid #262626; cursor: grab; touch-action: none; }
     .nd-widget .nd-stage:active { cursor: grabbing; }
     .nd-widget .nd-stage canvas { display: block; width: 100%; height: 100%; }
@@ -630,7 +622,6 @@ draft: false
   </style>
   <div class="nd-bar">
     <button class="nd-btn" data-act="expand" type="button">⤢ 放大</button>
-    <button class="nd-btn nd-close" data-act="close" type="button">关闭 · Esc</button>
     <button class="nd-btn" data-act="spin" type="button">停住自转</button>
   </div>
   <div class="nd-stage">
@@ -826,7 +817,6 @@ draft: false
     stage.addEventListener('pointerup', function () { dragging = false; last = null; });
     stage.addEventListener('pointercancel', function () { dragging = false; last = null; });
     expandBtn.addEventListener('click', toggleExpand);
-    root.querySelector('[data-act="close"]').addEventListener('click', closeSelf);
     spinBtn.addEventListener('click', function () {
       spinning = !spinning;
       spinBtn.textContent = spinning ? '停住自转' : '恢复自转';
@@ -850,13 +840,14 @@ draft: false
   })();
   </script>
 </div>
+
 ## 六、博客里的差别
 
 | | Sidebar | 博客 |
 |---|---|---|
-| 放大 | 插件做浮层，按钮由插件画 | widget 自己 `position: fixed`，用框内「关闭」或 Esc |
-| 按钮文案 | 插件回执 `expanded` 之后变「⤡ 缩小」 | widget 自己切换 |
-| 上报高度 | 生效，框跟着变 | 显示"内联"，页面自然撑开 |
+| 放大 | 插件做浮层，右上角是插件的「关闭 · Esc」 | 按钮变「⤡ 缩小」，Esc 也能退 |
+| 按钮文案 | 插件回执 `expanded` 之后切换 | widget 自己切换 |
+| 上报高度 | 生效，框跟着变 | 显示「内联」，页面自然撑开 |
 | 样式作用域 | iframe 隔离 | **全局**，所以类名都带 `nd-` 前缀 |
 
 ---
