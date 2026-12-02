@@ -40,3 +40,6 @@ draft: false
 
 ## Update 5-261129
 [你的KK](https://x.com/KKLOVQ/)。停停停。
+
+## Update 5-261201
+[神木丽](https://x.com/rei_kamiki)老师啊，没办法，给了。但频率咋越来越高呢？又回到2天一航班了，别这样😭
