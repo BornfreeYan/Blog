@@ -7,4 +7,7 @@ categories:
   - English
 draft: false
 ---
-> 个人的英语学习日志。
+> 个人的英语学习日志。正在思考如何安排。
+## Listening and Speaking
+
+## Reading

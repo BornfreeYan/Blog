@@ -12,7 +12,7 @@ draft: false
 ## Backend Dev
 
 - [x] [Python](https://bornfreeyan.github.io/Blog/article/1-python/)，261125
-- [ ] [FastAPI](https://bornfreeyan.github.io/Blog/article/2-fastapi/)，完善中
+- [ ] [FastAPI](https://bornfreeyan.github.io/Blog/article/2-fastapi/)，261203
 - [ ] [Mysql](https://bornfreeyan.github.io/Blog/article/3-mysql/)，完善中
 - [ ] [Redis](https://bornfreeyan.github.io/Blog/article/4-redis/)，未开始
 - [ ] [RabbitMQ](https://bornfreeyan.github.io/Blog/article/5-rabbitmq/)，未开始
@@ -21,8 +21,8 @@ draft: false
 
 ## Frontend Dev
 
-- [ ] [HTML](https://bornfreeyan.github.io/Blog/article/1-html/)，完善中
-- [ ] [CSS](https://bornfreeyan.github.io/Blog/article/2-css/)，完善中
+- [ ] [HTML](https://bornfreeyan.github.io/Blog/article/1-html/)，261203
+- [ ] [CSS](https://bornfreeyan.github.io/Blog/article/2-css/)，261204
 - [ ] [Javascript](https://bornfreeyan.github.io/Blog/article/3-javascript/)，完善中
 
 ## DevOps & Tools
@@ -40,13 +40,13 @@ draft: false
 - [x] [Leetcode哈希表](https://bornfreeyan.github.io/Blog/article/3-hash.md/)，261125
 - [x] [Leetcode字符串](https://bornfreeyan.github.io/Blog/article/4-string.md/)，261126
 - [x] [Leetcode双指针](https://bornfreeyan.github.io/Blog/article/5-two-pointers.md/)，261131
-- [ ] [Leetcode栈与队列](https://bornfreeyan.github.io/Blog/article/6-stack-and-queue.md/)，261202
+- [x] [Leetcode栈与队列](https://bornfreeyan.github.io/Blog/article/6-stack-and-queue.md/)，261202
 
 ## Interview & Knowledge
 
+- [ ] [数据结构与算法](https://bornfreeyan.github.io/Blog/article/0-data-structure-and-algorithm/)，261202-261206
+- [ ] [操作系统](https://bornfreeyan.github.io/Blog/article/0-operation-system/)，261202-261212
 - [ ] [计算机网络](https://bornfreeyan.github.io/Blog/article/0-computer-network/)，准备中
-- [ ] [数据结构与算法](https://bornfreeyan.github.io/Blog/article/0-data-structure-and-algorithm/)，准备中
-- [ ] [操作系统](https://bornfreeyan.github.io/Blog/article/0-operation-system/)，未开始
 - [ ] [计算机组成原理](https://bornfreeyan.github.io/Blog/article/0-computer-architecture/)，未开始 
 
 ## Projects
@@ -55,3 +55,4 @@ draft: false
 - [ ] [个人数字图像处理速成仓库](https://github.com/BornfreeYan/personal-DIP-crash-course)，261230期末考，暂时搁置，12月8日启动。当然也可能取消，因为这课好难，可能没有系统学习的动力。
 - [x] [个人简历](https://github.com/BornfreeYan/my-Resume)，大致完成，后期就是UI稍微美化以及添加项目。欢迎fork。
 - [x] [个人博客](https://bornfreeyan.github.io/Blog/)，即本站
+- [x] [dsh-sidebar-html-in-md](https://github.com/BornfreeYan/dsh-sidebar-html-in-md)，一个支持在deepseek harness的sidebar中把markdown中的html块进行渲染的插件，正在使用和维护中
