@@ -34,13 +34,20 @@ draft: false
 - [ ] [docker](https://bornfreeyan.github.io/Blog/article/docker/)，完善中
 
 ## Leetcode
-
+> 主要参考leetcode hot100，也会有自己额外加的。
 - [x] [Leetcode数组](https://bornfreeyan.github.io/Blog/article/1-array/)，261122-261123
-- [x] [Leetcode链表](https://bornfreeyan.github.io/Blog/article/2-linklist.md/)，261123-261124
-- [x] [Leetcode哈希表](https://bornfreeyan.github.io/Blog/article/3-hash.md/)，261125
-- [x] [Leetcode字符串](https://bornfreeyan.github.io/Blog/article/4-string.md/)，261126
-- [x] [Leetcode双指针](https://bornfreeyan.github.io/Blog/article/5-two-pointers.md/)，261131
-- [x] [Leetcode栈与队列](https://bornfreeyan.github.io/Blog/article/6-stack-and-queue.md/)，261202
+- [x] [Leetcode链表](https://bornfreeyan.github.io/Blog/article/2-linklist/)，261123-261124
+- [x] [Leetcode哈希表](https://bornfreeyan.github.io/Blog/article/3-hash/)，261125
+- [x] [Leetcode字符串](https://bornfreeyan.github.io/Blog/article/4-string/)，261126
+- [x] [Leetcode双指针](https://bornfreeyan.github.io/Blog/article/5-two-pointers/)，261131
+- [x] [Leetcode栈与队列](https://bornfreeyan.github.io/Blog/article/6-stack-and-queue/)，261202
+- [ ] [Leetcode二分查找](https://bornfreeyan.github.io/Blog/article/7-binary-search/)，261203-261204
+- [ ] [Leetcode二叉树](https://bornfreeyan.github.io/Blog/article/8-binary-trees/)，261205-261210
+- [ ] [Leetcode回溯算法](https://bornfreeyan.github.io/Blog/article/9-backtracking/)，261211-261214
+- [ ] [Leetcode贪心算法](https://bornfreeyan.github.io/Blog/article/10-greedy/)，261215-261217
+- [ ] [Leetcode动态规划](https://bornfreeyan.github.io/Blog/article/11-dynamic-programmig/)，261218-261225
+- [ ] [Leetcode图论](https://bornfreeyan.github.io/Blog/article/12-graph-theory/)，261226-261227
+- [ ] [Leetcode其他技巧](https://bornfreeyan.github.io/Blog/article/13-other-techniques/)，261226-261227
 
 ## Interview & Knowledge
 

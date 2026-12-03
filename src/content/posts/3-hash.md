@@ -14,7 +14,7 @@ draft: false
 | 理论基础 | [哈希表理论基础](#哈希表理论基础) |
 | 数组哈希 | [242 有效的字母异位词](#242有效的字母异位词) |
 | 数组哈希 | [383 赎金信](#383赎金信) |
-| 哈希集合 | [349 两个数组的交集](#349两个数组的交集) |
+| 哈希集合 | [349 两个数组的交集](#349两个数组的交集)/[128 最长连续序列](#128最长连续序列) |
 | 哈希表/快慢指针 | [202 快乐数](#202快乐数) |
 | 哈希表 | [1 两数之和](#1两数之和) |
 | 哈希表 | [454 四数相加2](#454四数相加2) |
@@ -478,6 +478,49 @@ class Solution:
         set1 = set(nums1)
         set2 = set(nums2)
         return list(set1 & set2)# 取交集并转换成List格式输出
+```
+
+## 128最长连续序列
+[128最长连续序列](https://leetcode.cn/problems/longest-consecutive-sequence/)
+
+给定一个未排序的整数数组 nums ，找出数字连续的最长序列（不要求序列元素在原数组中连续）的长度。
+
+请你设计并实现时间复杂度为 O(n) 的算法解决此问题。
+
+示例 1：
+
+输入：nums = [100,4,200,1,3,2]
+
+输出：4
+
+解释：最长数字连续序列是 [1, 2, 3, 4]。它的长度为 4。
+
+示例 2：
+
+输入：nums = [0,3,7,2,5,8,4,6,0,1]
+
+输出：9
+
+示例 3：
+
+输入：nums = [1,0,1,2]
+
+输出：3
+### 题解
+```python
+class Solution:
+    def longestConsecutive(self, nums: list[int]) -> int:
+        s = set(nums)# 去重，因为可能nums会有一堆的1111111112222222...
+        maxlength = 0
+        for i in s:# 这里遍历的是s而不需要是nums，否则会超时
+            if i-1 in s:
+                continue
+            else:# 那i就可能是某个序列的起点，找i+1 i+2是否在集合内
+                length = 1
+                while (i+length) in s:
+                    length +=1
+                maxlength = max(length,maxlength)
+        return maxlength
 ```
 
 ## 202快乐数
