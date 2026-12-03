@@ -29,9 +29,6 @@ draft: false
 
 - [x] [Git/Github](https://bornfreeyan.github.io/Blog/article/git-version-control/)，261119
 - [ ] [Vibecode skill](https://bornfreeyan.github.io/Blog/article/vibecode/)，完善中
-- [ ] [Linux](https://bornfreeyan.github.io/Blog/article/linux/)，完善中
-- [ ] [Nginx](https://bornfreeyan.github.io/Blog/article/nginx/)，完善中
-- [ ] [docker](https://bornfreeyan.github.io/Blog/article/docker/)，完善中
 
 ## Leetcode
 > 主要参考leetcode hot100，也会有自己额外加的。
