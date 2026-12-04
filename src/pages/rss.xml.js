@@ -1,5 +1,5 @@
 import rss from '@astrojs/rss';
-import { getPosts } from '../lib/posts.js';
+import { getPosts, postSummary } from '../lib/posts.js';
 import { url } from '../lib/url.js';
 
 export async function GET(context) {
@@ -12,7 +12,7 @@ export async function GET(context) {
     items: posts.map((post) => ({
       title: post.data.title,
       pubDate: post.data.date,
-      description: post.data.summary ?? '',
+      description: postSummary(post, 110),
       link: url(`article/${post.id}/`),
       categories: [...post.data.categories, ...post.data.tags],
     })),
