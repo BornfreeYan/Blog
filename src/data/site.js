@@ -4,7 +4,7 @@
  */
 export const site = {
   name: 'BornfreeYan',
-  bio: 'Hi~ I\'m <strong>BornfreeYan</strong>. 这是我的 Blog，会在这里记录自己的技术学习、实践，以及自己的生活感悟自我思考。',
+  bio: 'Hi~ I\'m <strong>BornfreeYan</strong>. 这是我的 Blog，会在这里记录自己的技术学习、实践，以及自己的生活感悟和自我思考。',
   email: '1700807190@qq.com',
   links: [
     { label: 'Blog', href: 'https://bornfreeyan.github.io/Blog/' },
