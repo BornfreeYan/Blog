@@ -31,14 +31,14 @@ draft: false
 - [ ] [Vibecode skill](https://bornfreeyan.github.io/Blog/article/vibecode/)，完善中
 
 ## Leetcode
-> 主要参考leetcode hot100，也会有自己额外加的。
+
 - [x] [Leetcode数组](https://bornfreeyan.github.io/Blog/article/1-array/)，261122-261123
 - [x] [Leetcode链表](https://bornfreeyan.github.io/Blog/article/2-linklist/)，261123-261124
 - [x] [Leetcode哈希表](https://bornfreeyan.github.io/Blog/article/3-hash/)，261125
 - [x] [Leetcode字符串](https://bornfreeyan.github.io/Blog/article/4-string/)，261126
 - [x] [Leetcode双指针](https://bornfreeyan.github.io/Blog/article/5-two-pointers/)，261131
 - [x] [Leetcode栈与队列](https://bornfreeyan.github.io/Blog/article/6-stack-and-queue/)，261202
-- [ ] [Leetcode二分查找](https://bornfreeyan.github.io/Blog/article/7-binary-search/)，261203-261204
+- [x] [Leetcode二分查找](https://bornfreeyan.github.io/Blog/article/7-binary-search/)，261203-261204
 - [ ] [Leetcode二叉树](https://bornfreeyan.github.io/Blog/article/8-binary-trees/)，261205-261210
 - [ ] [Leetcode回溯算法](https://bornfreeyan.github.io/Blog/article/9-backtracking/)，261211-261214
 - [ ] [Leetcode贪心算法](https://bornfreeyan.github.io/Blog/article/10-greedy/)，261215-261217
@@ -51,7 +51,6 @@ draft: false
 - [ ] [数据结构与算法](https://bornfreeyan.github.io/Blog/article/0-data-structure-and-algorithm/)，261202-261206
 - [ ] [操作系统](https://bornfreeyan.github.io/Blog/article/0-operation-system/)，261202-261212
 - [ ] [计算机网络](https://bornfreeyan.github.io/Blog/article/0-computer-network/)，准备中
-- [ ] [计算机组成原理](https://bornfreeyan.github.io/Blog/article/0-computer-architecture/)，未开始 
 
 ## Projects
 
@@ -60,3 +59,4 @@ draft: false
 - [x] [个人简历](https://github.com/BornfreeYan/my-Resume)，大致完成，后期就是UI稍微美化以及添加项目。欢迎fork。
 - [x] [个人博客](https://bornfreeyan.github.io/Blog/)，即本站
 - [x] [dsh-sidebar-html-in-md](https://github.com/BornfreeYan/dsh-sidebar-html-in-md)，一个支持在deepseek harness的sidebar中把markdown中的html块进行渲染的插件，正在使用和维护中
+- [x] [dsh-rss-lite](https://github.com/BornfreeYan/dsh-rss-lite),一个轻量化的deepseek harness的RSS工作台，正在使用和维护中

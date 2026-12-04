@@ -5,6 +5,7 @@ categories:
   - CS
 tags:
   - Git
+cover: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCkz6eFAvfHDPK6gBQ1RXMX9cAHzv_olU9FXQ9_pxyfzbtwViLkeZoj9o&s=10
 draft: false
 ---
 > Git 是一个版本控制工具。
