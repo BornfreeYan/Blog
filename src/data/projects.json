@@ -1,5 +1,12 @@
 [
   {
+    "name": "dsh-rss-lite",
+    "desc": "一个轻量化的deepseek harness的RSS工作台",
+    "href": "https://github.com/BornfreeYan/dsh-rss-lite",
+    "repo": "BornfreeYan/dsh-rss-lite",
+    "tags": ["JavaScript", "RSS"]
+  },
+  {
     "name": "Webdesk",
     "desc": "A personal web desktop bookmark manager — macOS-style desktop, Dock, folders and widgets.",
     "href": "https://github.com/BornfreeYan/WebDesk",
