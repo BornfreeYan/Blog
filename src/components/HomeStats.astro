@@ -1,0 +1,98 @@
+---
+import { getBlogStats } from '../lib/stats.js';
+
+/**
+ * Homepage stats: four headline numbers, a proportional category bar and its
+ * legend. All of it is derived from the published posts at build time.
+ *
+ * The bar is a flex row whose segments grow in proportion to their count, so
+ * the slices stay exact no matter how many categories there are — and there
+ * are never stray gaps or rounding slivers, because the browser does the
+ * division rather than a rounded percentage.
+ */
+const stats = await getBlogStats();
+
+// --cat-1 .. --cat-7 are shown colours; --cat-8 is the grey reserved for the
+// "其他" bucket, which only appears once the tail no longer fits the palette.
+const PALETTE = 7;
+
+const categories =
+  stats.categories.length > PALETTE
+    ? [
+        ...stats.categories.slice(0, PALETTE),
+        {
+          name: '其他',
+          count: stats.categories
+            .slice(PALETTE)
+            .reduce((sum, category) => sum + category.count, 0),
+          other: true,
+        },
+      ]
+    : stats.categories;
+
+const total = categories.reduce((sum, category) => sum + category.count, 0);
+
+const colour = (category, index) =>
+  `var(--cat-${category.other ? 8 : index + 1})`;
+
+/* 11.0 万 rather than 110,231: the block is a headline, not a report. */
+const wordCount =
+  stats.words >= 10000
+    ? { value: (stats.words / 10000).toFixed(1), unit: '万' }
+    : { value: stats.words.toLocaleString('en-US'), unit: '字' };
+
+const metrics = [
+  { label: '文章', value: String(stats.posts), unit: '篇' },
+  { label: '总字数', value: wordCount.value, unit: wordCount.unit },
+  { label: '预计阅读', value: String(stats.minutes), unit: '分钟' },
+  { label: '标签', value: String(stats.tags), unit: '个' },
+];
+---
+
+{
+  stats.posts > 0 && (
+    <section class="home-stats" aria-label="博客统计">
+      <ul class="home-stats__grid">
+        {metrics.map((metric) => (
+          <li class="home-stat">
+            <span class="home-stat__label">{metric.label}</span>
+            <span class="home-stat__value">
+              <span class="home-stat__num">{metric.value}</span>
+              <span class="home-stat__unit">{metric.unit}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+
+      <div class="home-stats__meter">
+        <div class="home-stats__bar" aria-hidden="true">
+          {categories.map((category, i) => (
+            <span
+              class="home-stats__seg"
+              style={`flex-grow:${category.count};--seg:${colour(category, i)}`}
+            />
+          ))}
+        </div>
+
+        <ul class="home-stats__legend">
+          {categories.map((category, i) => (
+            <li
+              class="home-stats__legend-item"
+              aria-label={`${category.name} ${category.count} 篇，占 ${Math.round(
+                (category.count / total) * 100,
+              )}%`}
+            >
+              <span
+                class="home-stats__dot"
+                style={`--seg:${colour(category, i)}`}
+                aria-hidden="true"
+              />
+              <span class="home-stats__name">{category.name}</span>
+              <span class="home-stats__count">{category.count}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}

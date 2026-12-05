@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import ListRow from '../components/ListRow.astro';
+import HomeStats from '../components/HomeStats.astro';
 import { getPosts, postHref } from '../lib/posts.js';
 import { isoDate } from '../lib/date.js';
 import { url } from '../lib/url.js';
@@ -18,6 +19,7 @@ const latestProjects = projects.slice(0, site.homeProjectCount);
     <div class="bio__text">
       <p set:html={site.bio} />
     </div>
+    <HomeStats />
     <div class="social-links">
       {
         site.links.map((link, i) => (

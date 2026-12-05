@@ -31,6 +31,21 @@
   --accent-on: #171717;     /* text on --accent-soft */
   --accent-on-deep: #f2e6d6;/* text on --accent-deep */
 
+  /* ---- category spectrum ----
+     One slot per category in the home stats bar, assigned in order of how many
+     posts a category holds (largest gets --cat-1, so the dominant slice is the
+     accent). Mid-chroma and mid-lightness as a set: they stay distinguishable
+     side by side on --bg without turning the homepage into a rainbow. --cat-8
+     is the grey used when the tail is folded into "其他". */
+  --cat-1: #d4ba85;
+  --cat-2: #86a08a;
+  --cat-3: #7f9cbd;
+  --cat-4: #c08b74;
+  --cat-5: #a48bb8;
+  --cat-6: #7fa8a8;
+  --cat-7: #b58f9e;
+  --cat-8: #6f6f6f;
+
   /* ---- type ---- */
   /* The generic `monospace` must come last: it terminates the stack, so any
      font listed after it is never reached. Latin renders in the mono faces,

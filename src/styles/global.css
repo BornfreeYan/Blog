@@ -535,6 +535,119 @@ button {
 }
 
 /* ==========================================================================
+   Home: stats block — four numbers, a category bar, its legend
+   Sits between the bio paragraph and the social links, so it carries the
+   spacing the copy above it used to hand straight to the links.
+   ========================================================================== */
+
+.home-stats {
+  margin: 0 0 var(--sp-8) 0;
+}
+
+.home-stats__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.home-stat__label {
+  font-size: var(--fs-xs);
+  color: var(--text-dim);
+  letter-spacing: 0;
+  line-height: 1.6;
+}
+
+.home-stat__value {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  line-height: 1.2;
+}
+
+.home-stat__num {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--text-hi);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.home-stat__unit {
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+/* rule + bar + legend read as one unit; the rule is the only line here */
+.home-stats__meter {
+  margin-top: var(--sp-5);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--border);
+}
+
+.home-stats__bar {
+  display: flex;
+  gap: 2px;
+  height: 4px;
+}
+
+/* Segments grow by count, not by a rounded percentage: the row always fills
+   the column exactly and no slice is off by a pixel. */
+.home-stats__seg {
+  flex: 1 1 0;
+  min-width: 2px;
+  border-radius: 1px;
+  background-color: var(--seg);
+}
+
+.home-stats__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-5);
+  margin: var(--sp-3) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-xs);
+  line-height: 1.8;
+}
+
+.home-stats__legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.home-stats__dot {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+  background-color: var(--seg);
+}
+
+.home-stats__name {
+  color: var(--text-muted);
+}
+
+.home-stats__count {
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
    Footer
    ========================================================================== */
 
@@ -650,6 +763,17 @@ button {
 
   .site-footer__right {
     justify-content: flex-start;
+  }
+
+  /* four headline numbers don't fit side by side on a phone; 2×2 still reads
+     as one block, and the bar below it stays full width */
+  .home-stats__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-4) var(--sp-3);
+  }
+
+  .home-stat__num {
+    font-size: var(--fs-lg);
   }
 }
 
