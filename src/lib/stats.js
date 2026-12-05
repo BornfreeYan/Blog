@@ -43,7 +43,11 @@ export async function getBlogStats() {
 
   const categories = [...categoryCounts.entries()]
     .map(([name, count]) => ({ name, count }))
-    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+    // Ties break on code point, not localeCompare: the sort runs at build time
+    // on whatever machine builds the site, and these keys decide which colour
+    // each category gets. Collation differs between Node's ICU builds, so a
+    // locale-aware tie-break would repaint the bar depending on where it ran.
+    .sort((a, b) => b.count - a.count || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
 
   if (uncategorised > 0) categories.push({ name: '未分类', count: uncategorised });
 
